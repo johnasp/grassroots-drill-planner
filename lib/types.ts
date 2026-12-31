@@ -1,7 +1,6 @@
 export interface Drill {
   drill_id: number;
   title: string;
-  drill_url: string;
   number_of_players?: string | null;
   pitch_size?: string | null;
   instructions_setup?: string | null;
