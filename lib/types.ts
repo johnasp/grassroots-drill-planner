@@ -1,13 +1,12 @@
 export interface Drill {
   drill_id: number;
   title: string;
-  drill_url: string;
-  number_of_players: string;
-  pitch_size: string;
-  instructions_setup: string;
-  coaching_notes: string;
-  progression_one: string;
-  progression_two: string;
+  number_of_players?: string | null;
+  pitch_size?: string | null;
+  instructions_setup?: string | null;
+  coaching_notes?: string | null;
+  progression_one?: string | null;
+  progression_two?: string | null;
   video_file_path: string;
   thumbnail_path?: string;
   drill_tags: string[];

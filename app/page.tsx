@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Drill, Session } from "@/lib/types";
-import { getDrills, generateSession, getUniqueTags } from "@/lib/drills";
+import { getDrills, generateSession, getUniqueTags, displayDrillDetail } from "@/lib/drills";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,6 +39,7 @@ export default function AutoBuilder() {
   const [playerCount, setPlayerCount] = useState(12);
   const [numDrills, setNumDrills] = useState(3);
   const [session, setSession] = useState<Drill[]>([]);
+  const [generationAttempted, setGenerationAttempted] = useState(false);
   const [sessionTitle, setSessionTitle] = useState("");
   const [focusMode, setFocusMode] = useState<number | null>(null);
   const [isMounted, setIsMounted] = useState(false);
@@ -56,6 +57,7 @@ export default function AutoBuilder() {
   const handleGenerate = () => {
     const drills = generateSession(allDrills, playerCount, numDrills, selectedTags);
     setSession(drills);
+    setGenerationAttempted(true);
     setSessionTitle(`Session - ${new Date().toLocaleDateString()} - ${playerCount} Players`);
   };
 
@@ -145,6 +147,19 @@ export default function AutoBuilder() {
         </Button>
       </section>
 
+      {generationAttempted && session.length < numDrills && (
+        <div role="status" className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm">
+          <p className="font-bold">
+            {session.length === 0
+              ? "No drills found for " + playerCount + " players with the selected themes."
+              : "Only " + session.length + " of " + numDrills + " requested drills matched " + playerCount + " players and the selected themes."}
+          </p>
+          <p className="mt-1 text-muted-foreground">
+            We have not filled the session with drills for the wrong number of players. Try removing a theme or choosing a different player count.
+          </p>
+        </div>
+      )}
+
       {session.length > 0 && (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
           <div className="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between border-b pb-6">
@@ -182,7 +197,7 @@ export default function AutoBuilder() {
                 </PDFDownloadLink>
               )}
 
-              <Button variant="ghost" className="h-11" onClick={() => setSession([])}>
+              <Button variant="ghost" className="h-11" onClick={() => { setSession([]); setGenerationAttempted(false); }}>
                 <RotateCcw className="w-4 h-4 mr-2"/>Reset
               </Button>
             </div>
@@ -243,11 +258,11 @@ export default function AutoBuilder() {
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-1">
                           <span className="text-[10px] uppercase font-bold text-muted-foreground">Players</span>
-                          <p className="font-semibold">{drill.number_of_players}</p>
+                          <p className="font-semibold">{displayDrillDetail(drill.number_of_players)}</p>
                         </div>
                         <div className="space-y-1">
                           <span className="text-[10px] uppercase font-bold text-muted-foreground">Pitch</span>
-                          <p className="font-semibold">{drill.pitch_size}</p>
+                          <p className="font-semibold">{displayDrillDetail(drill.pitch_size)}</p>
                         </div>
                       </div>
 
@@ -257,7 +272,7 @@ export default function AutoBuilder() {
                             <Info className="w-4 h-4 text-primary" /> Setup & Instructions
                           </h4>
                           <div className="text-muted-foreground leading-relaxed space-y-2 mt-2">
-                            {drill.instructions_setup.split('\n').map(l => l.trim()).filter(l => l.length > 0).map((line, i) => (
+                            {(drill.instructions_setup ?? "").split('\n').map(l => l.trim()).filter(l => l.length > 0).map((line, i) => (
                               <div key={i} className="flex gap-3 items-start text-sm">
                                 <span className="text-primary/40 font-bold mt-0.5">{i + 1}</span>
                                 <span className="flex-1">{line.replace(/^[•\-\*]\s*/, '').trim()}</span>
@@ -314,11 +329,11 @@ export default function AutoBuilder() {
                     <div className="flex gap-8 pt-4 border-t">
                       <div className="space-y-1">
                         <h5 className="text-[10px] font-bold uppercase text-muted-foreground">Players</h5>
-                        <p className="text-lg font-bold">{viewingDrill.number_of_players}</p>
+                        <p className="text-lg font-bold">{displayDrillDetail(viewingDrill.number_of_players)}</p>
                       </div>
                       <div className="space-y-1">
                         <h5 className="text-[10px] font-bold uppercase text-muted-foreground">Pitch Size</h5>
-                        <p className="text-lg font-bold">{viewingDrill.pitch_size}</p>
+                        <p className="text-lg font-bold">{displayDrillDetail(viewingDrill.pitch_size)}</p>
                       </div>
                     </div>
                   </div>
@@ -330,7 +345,7 @@ export default function AutoBuilder() {
                       <Info className="w-5 h-5 text-primary" /> Instructions & Setup
                     </h4>
                     <div className="text-muted-foreground leading-relaxed space-y-3 mt-2">
-                       {viewingDrill.instructions_setup.split('\n').map(l => l.trim()).filter(l => l.length > 0).map((line, i) => (
+                       {(viewingDrill.instructions_setup ?? "").split('\n').map(l => l.trim()).filter(l => l.length > 0).map((line, i) => (
                         <div key={i} className="flex gap-3 items-start text-sm">
                           <span className="text-primary/40 font-bold mt-0.5">{i + 1}</span>
                           <span className="flex-1">{line.replace(/^[•\-\*]\s*/, '').trim()}</span>
@@ -344,7 +359,7 @@ export default function AutoBuilder() {
                       <Play className="w-5 h-5 text-primary" /> Coaching Notes
                     </h4>
                     <div className="text-muted-foreground leading-relaxed space-y-3 mt-2">
-                       {viewingDrill.coaching_notes.split(/[\n•]/).map(l => l.trim()).filter(l => l.length > 0).map((note, i) => (
+                       {(viewingDrill.coaching_notes ?? "").split(/[\n•]/).map(l => l.trim()).filter(l => l.length > 0).map((note, i) => (
                         <div key={i} className="flex gap-3 items-start">
                           <span className="text-primary font-black mt-0.5">•</span>
                           <span className="flex-1">{note}</span>

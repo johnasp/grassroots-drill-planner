@@ -1,6 +1,7 @@
   import React from 'react';
 import { Page, Text, View, Document, StyleSheet, Image } from '@react-pdf/renderer';
 import { Session } from '@/lib/types';
+import { displayDrillDetail } from '@/lib/drills';
 
 const styles = StyleSheet.create({
   page: {
@@ -69,7 +70,7 @@ const styles = StyleSheet.create({
   }
 });
 
-const formatList = (text: string) => {
+const formatList = (text?: string | null) => {
   if (!text) return [];
   return text.split(/[\n•]/).map(l => l.trim()).filter(l => l.length > 0);
 };
@@ -99,8 +100,8 @@ export const SessionPDF = ({ session }: { session: Session }) => {
             )}
 
             <View style={styles.meta}>
-              <Text style={styles.metaText}>Players: {drill.number_of_players}</Text>
-              <Text style={styles.metaText}>Pitch Size: {drill.pitch_size}</Text>
+              <Text style={styles.metaText}>Players: {displayDrillDetail(drill.number_of_players)}</Text>
+              <Text style={styles.metaText}>Pitch Size: {displayDrillDetail(drill.pitch_size)}</Text>
             </View>
 
             <View>
