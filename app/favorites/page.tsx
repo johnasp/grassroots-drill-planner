@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Drill } from "@/lib/types";
-import { getDrills } from "@/lib/drills";
+import { getDrills, displayDrillDetail } from "@/lib/drills";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -154,11 +154,11 @@ export default function FavoritesPage() {
                     <div className="flex gap-8 pt-4 border-t">
                       <div className="space-y-1">
                         <h5 className="text-[10px] font-bold uppercase text-muted-foreground">Players</h5>
-                        <p className="text-lg font-bold">{viewingDrill.number_of_players}</p>
+                        <p className="text-lg font-bold">{displayDrillDetail(viewingDrill.number_of_players)}</p>
                       </div>
                       <div className="space-y-1">
                         <h5 className="text-[10px] font-bold uppercase text-muted-foreground">Pitch Size</h5>
-                        <p className="text-lg font-bold">{viewingDrill.pitch_size}</p>
+                        <p className="text-lg font-bold">{displayDrillDetail(viewingDrill.pitch_size)}</p>
                       </div>
                     </div>
                   </div>
@@ -170,7 +170,7 @@ export default function FavoritesPage() {
                       <Info className="w-5 h-5 text-primary" /> Instructions & Setup
                     </h4>
                     <div className="text-muted-foreground leading-relaxed space-y-3 mt-2">
-                       {viewingDrill.instructions_setup.split('\n').map(l => l.trim()).filter(l => l.length > 0).map((line, i) => (
+                       {(viewingDrill.instructions_setup ?? "").split('\n').map(l => l.trim()).filter(l => l.length > 0).map((line, i) => (
                         <div key={i} className="flex gap-3 items-start text-sm">
                           <span className="text-primary/40 font-bold mt-0.5">{i + 1}</span>
                           <span className="flex-1">{line.replace(/^[•\-\*]\s*/, '').trim()}</span>
@@ -184,7 +184,7 @@ export default function FavoritesPage() {
                       <Play className="w-5 h-5 text-primary" /> Coaching Notes
                     </h4>
                     <div className="text-muted-foreground leading-relaxed space-y-3 mt-2">
-                       {viewingDrill.coaching_notes.split(/[\n•]/).map(l => l.trim()).filter(l => l.length > 0).map((note, i) => (
+                       {(viewingDrill.coaching_notes ?? "").split(/[\n•]/).map(l => l.trim()).filter(l => l.length > 0).map((note, i) => (
                         <div key={i} className="flex gap-3 items-start">
                           <span className="text-primary font-black mt-0.5">•</span>
                           <span className="flex-1">{note}</span>

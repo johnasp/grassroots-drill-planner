@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Session } from "@/lib/types";
+import { displayDrillDetail } from "@/lib/drills";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -284,11 +285,11 @@ export default function MySessions() {
                          <div className="grid grid-cols-2 gap-4">
                             <div className="bg-muted/50 p-3 rounded-xl">
                               <span className="text-[10px] uppercase font-bold text-muted-foreground block mb-1">Players</span>
-                              <span className="font-bold">{drill.number_of_players}</span>
+                              <span className="font-bold">{displayDrillDetail(drill.number_of_players)}</span>
                             </div>
                             <div className="bg-muted/50 p-3 rounded-xl">
                               <span className="text-[10px] uppercase font-bold text-muted-foreground block mb-1">Pitch Size</span>
-                              <span className="font-bold">{drill.pitch_size}</span>
+                              <span className="font-bold">{displayDrillDetail(drill.pitch_size)}</span>
                             </div>
                          </div>
                          <div className="space-y-6">
@@ -297,7 +298,7 @@ export default function MySessions() {
                                 <Info className="w-4 h-4" /> Setup & Instructions
                               </h5>
                               <div className="space-y-2">
-                                {drill.instructions_setup.split('\n').map(l => l.trim()).filter(l => l.length > 0).map((line, i) => (
+                                {(drill.instructions_setup ?? "").split('\n').map(l => l.trim()).filter(l => l.length > 0).map((line, i) => (
                                   <div key={i} className="flex gap-2 items-start text-sm leading-relaxed text-muted-foreground">
                                     <span className="text-primary/40 font-bold">{i + 1}</span>
                                     <span className="flex-1">{line.replace(/^[•\-\*]\s*/, '').trim()}</span>
@@ -310,7 +311,7 @@ export default function MySessions() {
                                 <Play className="w-4 h-4" /> Coaching Notes
                               </h5>
                               <div className="space-y-2">
-                                {drill.coaching_notes.split(/[\n•]/).map(l => l.trim()).filter(l => l.length > 0).map((note, i) => (
+                                {(drill.coaching_notes ?? "").split(/[\n•]/).map(l => l.trim()).filter(l => l.length > 0).map((note, i) => (
                                   <div key={i} className="flex gap-2 items-start text-sm leading-relaxed text-muted-foreground">
                                     <span className="text-primary font-bold">•</span>
                                     <span className="flex-1">{note}</span>

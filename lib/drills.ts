@@ -13,6 +13,13 @@ export async function getDrills(): Promise<Drill[]> {
   }
 }
 
+export function displayDrillDetail(value: string | null | undefined): string {
+  if (typeof value !== "string" || !value.trim() || /^(null|undefined)$/i.test(value.trim())) {
+    return "Not provided";
+  }
+  return value;
+}
+
 export interface PlayerCountRange {
   min: number;
   max: number;
