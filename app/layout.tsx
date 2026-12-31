@@ -4,8 +4,8 @@ import Link from "next/link";
 import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
-  title: "Grassroots Football Session Planner",
-  description: "Quickly plan and export training sessions.",
+  title: "The Gaffer’s Session Planner",
+  description: "Plan better sessions. Get straight to training.",
 };
 
 export default function RootLayout({
@@ -19,8 +19,8 @@ export default function RootLayout({
         <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
           <div className="container flex h-16 items-center justify-between gap-6 px-4 md:px-8 mx-auto">
             <div className="flex items-center gap-2">
-              <span className="bg-primary text-primary-foreground p-1.5 rounded-lg font-black text-xl">FP</span>
-              <span className="font-bold tracking-tight hidden sm:inline-block italic">Session Planner</span>
+              <span className="bg-primary text-primary-foreground p-1.5 rounded-lg font-black text-xl">GSP</span>
+              <span className="font-bold tracking-tight hidden md:inline-block italic">The Gaffer’s Session Planner</span>
             </div>
             <div className="flex items-center gap-4 md:gap-8 overflow-x-auto no-scrollbar">
               <Link href="/" className="text-sm font-semibold transition-all hover:text-primary relative group">
