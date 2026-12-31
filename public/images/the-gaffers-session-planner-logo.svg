@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 224" role="img" aria-labelledby="title">
+  <title id="title">The Gaffer's Session Planner</title>
+  <g transform="translate(8 8) scale(.40625)">
+    <rect width="512" height="512" rx="112" fill="#101b35" />
+    <g fill="none" stroke="#f8fafc" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="96" y="72" width="320" height="368" rx="12" />
+      <path d="M96 256h320M256 72v368" />
+      <circle cx="256" cy="256" r="54" />
+      <path d="M192 72v64h128V72M192 440v-64h128v64" />
+    </g>
+    <path d="M172 331c32 0 43-42 73-42 25 0 34 27 58 27 17 0 28-12 39-29" fill="none" stroke="#75e000" stroke-width="18" stroke-linecap="round" />
+    <path d="m326 281 25-7-4 26" fill="none" stroke="#75e000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="172" cy="331" r="12" fill="#75e000" />
+  </g>
+  <text x="242" y="102" fill="#101b35" font-family="Arial, Helvetica, sans-serif" font-size="59" font-weight="800" letter-spacing="-2">The Gaffer’s</text>
+  <text x="245" y="166" fill="#101b35" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="4">SESSION PLANNER</text>
+  <rect x="245" y="184" width="92" height="8" rx="4" fill="#75e000" />
+</svg>
