@@ -22,6 +22,7 @@ import Link from "next/link";
 import { PDFDownloadLink } from "@react-pdf/renderer";
 import { SessionPDF } from "@/components/SessionPDF";
 import { DrillVideoPlayer } from "@/components/DrillVideoPlayer";
+import { getVideoUrl } from "@/lib/video";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import {
@@ -275,7 +276,7 @@ export default function MySessions() {
                             </div>
                           )}
                           <DrillVideoPlayer 
-                            src={`/videos/${drill.video_file_path.split('/').pop()}`}
+                            src={getVideoUrl(drill.video_file_path)}
                             autoPlay={false}
                             className="absolute inset-0 w-full h-full opacity-0 group-hover:opacity-100 transition-opacity"
                           />

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { DrillVideoPlayer } from "@/components/DrillVideoPlayer";
 import { useFavorites } from "@/hooks/useFavorites";
+import { getVideoUrl } from "@/lib/video";
 import {
   Dialog,
   DialogContent,
@@ -125,7 +126,7 @@ export default function FavoritesPage() {
             <>
               <div className="aspect-video">
                 <DrillVideoPlayer 
-                  src={`/videos/${viewingDrill.video_file_path.split('/').pop()}`}
+                  src={getVideoUrl(viewingDrill.video_file_path)}
                   autoPlay
                 />
               </div>

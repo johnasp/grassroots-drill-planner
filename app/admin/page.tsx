@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle2, AlertCircle, Loader2, Download, Image as ImageIcon } from "lucide-react";
 import JSZip from "jszip";
+import { getVideoUrl } from "@/lib/video";
 
 export default function AdminPage() {
   const [allDrills, setAllDrills] = useState<Drill[]>([]);
@@ -47,7 +48,7 @@ export default function AdminPage() {
 
     for (let i = 0; i < allDrills.length; i++) {
       const drill = allDrills[i];
-      const videoUrl = `/videos/${drill.video_file_path.split("/").pop()}`;
+      const videoUrl = getVideoUrl(drill.video_file_path);
       
       setLogs(prev => [`Processing: ${drill.title}...`, ...prev.slice(0, 5)]);
       
